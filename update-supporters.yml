@@ -1,0 +1,37 @@
+name: Update supporters list
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # every 6 hours
+  workflow_dispatch: {}          # and by hand (Actions tab > Run workflow)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-supporters
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the list
+        env:
+          BMC_TOKEN: ${{ secrets.BMC_TOKEN }}
+        run: python scripts/update_supporters.py
+      - name: Publish if it changed
+        run: |
+          git config user.name "supporters-bot"
+          git config user.email "supporters-bot@users.noreply.github.com"
+          git add docs/supporters.txt
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "Update supporters list"
+            git push
+          fi

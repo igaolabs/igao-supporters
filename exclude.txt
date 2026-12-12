@@ -1,0 +1,1 @@
+# Names that must NEVER appear (someone asked to be removed). One per line, any capitalization.

@@ -1,0 +1,8 @@
+{
+  "requireOptIn": false,
+  "nicknameKeyword": "ranking",
+  "includeSubscriptions": true,
+  "maxNames": 300,
+  "output": "docs/supporters.txt",
+  "rates": {}
+}
