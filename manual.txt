@@ -1,2 +1,1 @@
 # Names pinned at the top of the list, in this order (one per line). Lines starting with # are ignored. Format: Name  or  Name|contributions|yyyy-mm-dd first|yyyy-mm-dd last.
-Gumberbunbder
